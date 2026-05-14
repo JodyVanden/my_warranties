@@ -24,6 +24,13 @@
   </head>
 
   <body>
+    <% if flash[:alert] %>
+      <%= tag.div(flash[:alert], style: "color: white; background: #dc3545; padding: 15px; margin-bottom: 20px;") %>
+    <% end %>
+    <% if flash[:notice] %>
+      <%= tag.div(flash[:notice], style: "color: white; background: #28a745; padding: 15px; margin-bottom: 20px;") %>
+    <% end %>
+    
     <%= yield %>
   </body>
 </html>

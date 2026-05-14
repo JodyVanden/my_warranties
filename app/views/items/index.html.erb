@@ -1,0 +1,71 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <h1>My Warranties Dashboard</h1>
+  <div>
+    <span>Welcome, <%= current_user.name %>!</span>
+    <%= link_to "Sign out", session_path, data: { turbo_method: :delete }, style: "margin-left: 20px;" %>
+  </div>
+</div>
+
+<div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+  <h3>Household: <%= current_user.household.name %></h3>
+  <p>Total Items: <%= @items.count %> | Expiring Soon (30 days): <%= @expiring_soon.count %></p>
+</div>
+
+<% if @expiring_soon.any? %>
+  <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <h3 style="color: #721c24;">⚠️ Items Expiring Soon</h3>
+    <ul>
+      <% @expiring_soon.each do |item| %>
+        <li>
+          <strong><%= item.name %></strong> - 
+          Expires: <%= item.warranty_expires_on.strftime("%B %d, %Y") %>
+          (<%= (item.warranty_expires_on - Date.today).to_i %> days remaining)
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div style="margin-bottom: 20px;">
+  <%= link_to "Add New Item", new_item_path, style: "background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;" %>
+</div>
+
+<h2>All Items</h2>
+
+<% if @items.any? %>
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background: #f8f9fa;">
+        <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Name</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Category</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Manufacturer</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Purchase Date</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Warranty Expires</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @items.each do |item| %>
+        <tr>
+          <td style="padding: 10px; border: 1px solid #dee2e6;"><%= item.name %></td>
+          <td style="padding: 10px; border: 1px solid #dee2e6;"><%= item.category %></td>
+          <td style="padding: 10px; border: 1px solid #dee2e6;"><%= item.manufacturer %></td>
+          <td style="padding: 10px; border: 1px solid #dee2e6;"><%= item.purchase_date.strftime("%B %d, %Y") %></td>
+          <td style="padding: 10px; border: 1px solid #dee2e6;">
+            <%= item.warranty_expires_on.strftime("%B %d, %Y") %>
+            <% if item.warranty_expires_on < 30.days.from_now %>
+              <span style="color: #dc3545; font-weight: bold;">⚠️</span>
+            <% end %>
+          </td>
+          <td style="padding: 10px; border: 1px solid #dee2e6;">
+            <%= link_to "View", item_path(item) %> |
+            <%= link_to "Edit", edit_item_path(item) %> |
+            <%= link_to "Delete", item_path(item), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p style="color: #6c757d; font-style: italic;">No items yet. Add your first warranty-backed item to get started!</p>
+<% end %>

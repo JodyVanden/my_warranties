@@ -1,0 +1,38 @@
+<h1>Create Your Account</h1>
+
+<%= form_with model: @household, url: registration_path, method: :post do |form| %>
+  <% if @household.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(@household.errors.count, "error") %> prohibited this from being saved:</h2>
+      <ul>
+        <% @household.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <h3>Household Information</h3>
+  <%= form.label :name, "Household Name" %><br>
+  <%= form.text_field :name, required: true, placeholder: "e.g., Smith Family", autofocus: true %><br><br>
+
+  <h3>Your Information</h3>
+  <%= form.fields_for :users, @household.users.first do |user_form| %>
+    <%= user_form.label :name, "Your Name" %><br>
+    <%= user_form.text_field :name, required: true, placeholder: "Enter your full name" %><br><br>
+
+    <%= user_form.label :email_address %><br>
+    <%= user_form.email_field :email_address, required: true, autocomplete: "username", placeholder: "Enter your email address" %><br><br>
+
+    <%= user_form.label :password %><br>
+    <%= user_form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter your password", maxlength: 72 %><br><br>
+
+    <%= user_form.label :password_confirmation %><br>
+    <%= user_form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Confirm your password", maxlength: 72 %><br><br>
+  <% end %>
+
+  <%= form.submit "Create Account" %>
+<% end %>
+<br>
+
+<%= link_to "Already have an account? Sign in", new_session_path %>
