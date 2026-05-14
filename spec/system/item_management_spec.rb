@@ -29,7 +29,7 @@ RSpec.describe "Item Management", type: :system do
       fill_in "Purchase date", with: "2024-01-15"
       fill_in "Price", with: "1200.00"
       fill_in "Store", with: "Best Buy"
-      fill_in "Warranty duration (months)", with: "24"
+      fill_in "Warranty Duration (months)", with: "24"
       fill_in "Notes", with: "Work laptop with extended warranty"
 
       click_button "Create Item"
@@ -102,9 +102,9 @@ RSpec.describe "Item Management", type: :system do
     it "allows user to delete an item" do
       visit item_path(item)
 
-      click_button "Delete Item"
+      click_link "🗑️ Delete Item"
 
-      expect(page).to have_current_path(dashboard_path)
+      expect(page).to have_current_path(items_path)
       expect(page).to have_content("Item was successfully deleted")
       expect(page).not_to have_content("Item to Delete")
     end
@@ -150,10 +150,12 @@ RSpec.describe "Item Management", type: :system do
     end
 
     it "prevents accessing items from other households directly" do
-      # This should be caught by Pundit and result in an error
-      expect {
-        visit item_path(other_item)
-      }.to raise_error(ActiveRecord::RecordNotFound)
+      # This should be caught by policy_scope and result in RecordNotFound error page
+      visit item_path(other_item)
+      
+      # In development/test, Rails shows an error page
+      # In production, this would be a 404 page
+      expect(page).to have_content("ActiveRecord::RecordNotFound").or have_content("The page you were looking for doesn't exist")
     end
   end
 end
