@@ -1,0 +1,21 @@
+Hi <%= @user.name %>,
+
+This is a reminder from your Warranty Tracker that the warranty for one of your items is expiring soon.
+
+Item Details:
+-------------
+Name: <%= @item.name %>
+Category: <%= @item.category %>
+<% if @item.manufacturer.present? %>Manufacturer: <%= @item.manufacturer %><% end %>
+Purchase Date: <%= @item.purchase_date.strftime("%B %d, %Y") %>
+Warranty Expires: <%= @item.warranty_expires_on.strftime("%B %d, %Y") %>
+
+⚠️ WARNING: This warranty will expire in <%= @days_before_expiry %> <%= @days_before_expiry == 1 ? 'day' : 'days' %>!
+
+If you need to make a warranty claim, please do so before the expiration date.
+
+View item details: <%= url_for(controller: 'items', action: 'show', id: @item.id, only_path: false) %>
+
+---
+Household: <%= @household.name %>
+My Warranties - Keep track of your warranties

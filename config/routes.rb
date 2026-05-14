@@ -5,7 +5,12 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   
   # Items (warranties)
-  resources :items
+  resources :items do
+    member do
+      patch :archive
+      patch :unarchive
+    end
+  end
   
   # Root paths
   root "sessions#new"

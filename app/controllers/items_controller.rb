@@ -1,9 +1,29 @@
 class ItemsController < ApplicationController
-  before_action :set_item, only: [:show, :edit, :update, :destroy]
+  before_action :set_item, only: [:show, :edit, :update, :destroy, :archive, :unarchive]
   
   def index
-    @items = current_user.household.items.active.order(warranty_expires_on: :asc)
-    @expiring_soon = @items.expiring_soon(30)
+    @items = current_user.household.items
+    
+    # Apply filters
+    @items = @items.active unless params[:show_archived] == 'true'
+    @items = @items.by_category(params[:category]) if params[:category].present?
+    @items = @items.search(params[:query]) if params[:query].present?
+    
+    # Apply status filter
+    case params[:status]
+    when 'expiring_soon'
+      @items = @items.expiring_soon(30)
+    when 'expired'
+      @items = @items.expired
+    end
+    
+    @items = @items.order(warranty_expires_on: :asc)
+    @expiring_soon = current_user.household.items.active.expiring_soon(30)
+    
+    respond_to do |format|
+      format.html
+      format.turbo_stream
+    end
   end
 
   def show
@@ -37,6 +57,16 @@ class ItemsController < ApplicationController
   def destroy
     @item.destroy
     redirect_to items_path, notice: "Item was successfully deleted."
+  end
+
+  def archive
+    @item.update(is_archived: true)
+    redirect_to @item, notice: "Item was archived."
+  end
+
+  def unarchive
+    @item.update(is_archived: false)
+    redirect_to @item, notice: "Item was unarchived."
   end
 
   private
