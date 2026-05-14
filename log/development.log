@@ -159,3 +159,537 @@ FOREIGN KEY ("user_id")
   [1m[36mItem Load (1.2ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 2 /*application='MyWarranties'*/[0m
   [1m[36mHousehold Destroy (0.7ms)[0m  [1m[31mDELETE FROM "households" WHERE "households"."id" = 2 /*application='MyWarranties'*/[0m
   [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:28:46 +1000
+  [1m[36mActiveRecord::SchemaMigration Load (3.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='MyWarranties'*/[0m
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 3.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.8ms | GC: 0.0ms)
+Completed 200 OK in 95ms (Views: 9.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 12.8ms)
+
+
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Create (1.3ms)[0m  [1m[32mINSERT INTO "households" ("name", "invite_token", "invite_token_expires_at", "reminder_thresholds", "created_at", "updated_at") VALUES ('Test Household', 'D5Ibb5qxLUejdJT29n9MTJRSsHDaZtgOHYeKD3nKPtY', '2026-05-21 01:36:24.155128', '[30,7,1]', '2026-05-14 01:36:24.155055', '2026-05-14 01:36:24.155055') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mUser Exists? (1.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("email_address", "password_digest", "created_at", "updated_at", "household_id", "invited_by_user_id", "name") VALUES ('test@example.com', '$2a$12$hhh9jslSSZYsFUOpiEsroO2sHBu.pAhkgE/aDv6G2tW72j0FNFOuK', '2026-05-14 01:36:24.417929', '2026-05-14 01:36:24.417929', 3, NULL, 'Test User') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:36:45 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x000000012892bd68>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (1.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (2.7ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:36:45.717097', '2026-05-14 01:36:45.717097') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 339ms (ActiveRecord: 31.7ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:36:45 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.5ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 1 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (1.0ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:5:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (4.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  Rendered items/_items_table.html.erb (Duration: 5.4ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 7.1ms | GC: 0.0ms)
+Completed 200 OK in 29ms (Views: 4.0ms | ActiveRecord: 9.9ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:36:48 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x00000001294a3178>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (1.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.7ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:36:48.369276', '2026-05-14 01:36:48.369276') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 288ms (ActiveRecord: 4.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:36:48 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.4ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 2 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.1ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:5:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  Rendered items/_items_table.html.erb (Duration: 1.1ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 1.2ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 1.1ms | ActiveRecord: 1.0ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:37:00 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x00000001296ec088>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.7ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:37:01.099246', '2026-05-14 01:37:01.099246') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 272ms (ActiveRecord: 3.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:37:01 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.3ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.1ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:5:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  Rendered items/_items_table.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 1.1ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 1.0ms | ActiveRecord: 1.1ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:37:03 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.0ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 4.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:37:17 +1000
+  [1m[36mActiveRecord::SchemaMigration Load (1.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='MyWarranties'*/[0m
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 5.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.9ms | GC: 0.0ms)
+Completed 200 OK in 128ms (Views: 13.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 22.6ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:37:25 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x0000000123e6ea78>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (1.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (2.5ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:37:25.417438', '2026-05-14 01:37:25.417438') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 307ms (ActiveRecord: 22.2ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:37:25 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.7ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 4 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.6ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:5:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (2.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  Rendered items/_items_table.html.erb (Duration: 3.5ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 4.4ms | GC: 0.0ms)
+Completed 200 OK in 24ms (Views: 3.1ms | ActiveRecord: 7.1ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mUser Load (1.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Load (0.7ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mItem Count (2.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 /*application='MyWarranties'*/[0m
+  [1m[36mItem Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mItem Create (4.2ms)[0m  [1m[32mINSERT INTO "items" ("name", "category", "manufacturer", "price", "purchase_date", "warranty_expires_on", "warranty_duration_months", "store", "serial_number", "is_archived", "notes", "household_id", "created_at", "updated_at") VALUES ('MacBook Pro', 'Electronics', 'Apple', 2499.0, '2025-05-14', '2026-05-14', 12, 'Apple Store', NULL, FALSE, NULL, 3, '2026-05-14 01:37:53.540322', '2026-05-14 01:37:53.540322') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mItem Create (0.6ms)[0m  [1m[32mINSERT INTO "items" ("name", "category", "manufacturer", "price", "purchase_date", "warranty_expires_on", "warranty_duration_months", "store", "serial_number", "is_archived", "notes", "household_id", "created_at", "updated_at") VALUES ('Refrigerator', 'Appliances', 'Samsung', 1299.0, '2025-11-14', '2027-11-14', 24, 'Best Buy', NULL, FALSE, NULL, 3, '2026-05-14 01:37:53.547229', '2026-05-14 01:37:53.547229') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mItem Create (0.6ms)[0m  [1m[32mINSERT INTO "items" ("name", "category", "manufacturer", "price", "purchase_date", "warranty_expires_on", "warranty_duration_months", "store", "serial_number", "is_archived", "notes", "household_id", "created_at", "updated_at") VALUES ('Drill Set', 'Tools', 'DeWalt', 199.99, '2026-02-14', '2029-02-14', 36, 'Home Depot', NULL, FALSE, NULL, 3, '2026-05-14 01:37:53.548871', '2026-05-14 01:37:53.548871') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mItem Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 /*application='MyWarranties'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:38:09 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.1ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:38:13 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x000000012661d538>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (1.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+Redirected to http://127.0.0.1:3000/session/new
+↳ app/controllers/sessions_controller.rb:13:in 'SessionsController#create'
+Completed 302 Found in 243ms (ActiveRecord: 1.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/session/new" for 127.0.0.1 at 2026-05-14 11:38:13 +1000
+Processing by SessionsController#new as TURBO_STREAM
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.0ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:38:33 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x00000001266f5820>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.6ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:38:33.694027', '2026-05-14 01:38:33.694027') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 247ms (ActiveRecord: 3.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:38:33 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.4ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 5 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.2ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:5:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  [1m[36mItem Load (1.2ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE ORDER BY "items"."warranty_expires_on" ASC /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:24
+  Rendered items/_items_table.html.erb (Duration: 6.4ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 6.6ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 5.0ms | ActiveRecord: 2.5ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mUser Count (21.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "users" /*application='MyWarranties'*/[0m
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mUser Load (1.3ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT 1 /*application='MyWarranties'*/[0m
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:40:10 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x0000000126c7c5a0>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.2ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:40:10.591413', '2026-05-14 01:40:10.591413') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 257ms (ActiveRecord: 7.7ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:40:10 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.4ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 6 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.6ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:5:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  [1m[36mItem Load (0.3ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE ORDER BY "items"."warranty_expires_on" ASC /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:24
+  Rendered items/_items_table.html.erb (Duration: 5.4ms | GC: 0.3ms)
+  Rendered items/index.turbo_stream.erb (Duration: 6.2ms | GC: 0.3ms)
+Completed 200 OK in 42ms (Views: 6.9ms | ActiveRecord: 6.2ms (6 queries, 0 cached) | GC: 15.0ms)
+
+
+Started GET "/session/new" for 127.0.0.1 at 2026-05-14 11:40:26 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 1.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.1ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/session/new" for 127.0.0.1 at 2026-05-14 11:40:27 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.0ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/s" for 127.0.0.1 at 2026-05-14 11:40:31 +1000
+  
+ActionController::RoutingError (No route matches [GET] "/s"):
+  
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-05-14 11:40:31 +1000
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:40:34 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:40:49 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x0000000126615bf8>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.8ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:40:50.023148', '2026-05-14 01:40:50.023148') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 269ms (ActiveRecord: 9.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:40:50 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.3ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 7 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+Completed 500 Internal Server Error in 10ms (ActiveRecord: 2.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+Pundit::NotDefinedError (unable to find scope `ItemPolicy::Scope` for `Item(id: integer, name: string, category: string, manufacturer: string, price: decimal, purchase_date: date, warranty_expires_on: date, warranty_duration_months: integer, store: string, serial_number: string, is_archived: boolean, notes: text, household_id: integer, created_at: datetime, updated_at: datetime)`):
+  
+app/controllers/items_controller.rb:7:in 'ItemsController#index'
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:40:55 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.2ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:41:02 +1000
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='MyWarranties'*/[0m
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 5.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | GC: 0.0ms)
+Completed 200 OK in 135ms (Views: 12.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 23.1ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:41:07 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x00000001245cc590>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (2.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.5ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:41:07.828956', '2026-05-14 01:41:07.828956') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 295ms (ActiveRecord: 22.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:41:07 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.7ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 8 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (1.2ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:23:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (5.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  [1m[36mItem Load (0.3ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE ORDER BY "items"."warranty_expires_on" ASC /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:24
+  Rendered items/_items_table.html.erb (Duration: 11.1ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 12.1ms | GC: 0.0ms)
+Completed 200 OK in 37ms (Views: 7.3ms | ActiveRecord: 12.6ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/session" for 127.0.0.1 at 2026-05-14 11:41:09 +1000
+Processing by SessionsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in"}
+[31mUnpermitted parameters: :authenticity_token, :commit. Context: { controller: SessionsController, action: create, request: #<ActionDispatch::Request:0x0000000126af9e30>, params: {"authenticity_token" => "[FILTERED]", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "commit" => "Sign in", "controller" => "sessions", "action" => "create"} }[0m
+  [1m[36mUser Load (1.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'test@example.com' LIMIT 1 /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/sessions_controller.rb:9:in 'SessionsController#create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.6ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (3, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:41:09.787367', '2026-05-14 01:41:09.787367') RETURNING "id" /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='sessions'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/sessions_controller.rb:11:in 'SessionsController#create'
+Completed 302 Found in 252ms (ActiveRecord: 3.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:41:09 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.3ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 9 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.1ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 3 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:23:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  [1m[36mItem Load (0.2ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 3 AND "items"."is_archived" = FALSE ORDER BY "items"."warranty_expires_on" ASC /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:24
+  Rendered items/_items_table.html.erb (Duration: 2.0ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 2.2ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 1.9ms | ActiveRecord: 1.2ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:41:12 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.1ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:41:13 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.1ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-05-14 11:41:13 +1000
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.2ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/registration/new" for 127.0.0.1 at 2026-05-14 11:41:23 +1000
+Processing by RegistrationsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering registrations/new.html.erb within layouts/application
+  Rendered registrations/new.html.erb within layouts/application (Duration: 1.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.2ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/registration" for 127.0.0.1 at 2026-05-14 11:42:03 +1000
+Processing by RegistrationsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "household" => {"name" => "Bob family", "users_attributes" => {"0" => {"name" => "bob", "email_address" => "[FILTERED]", "password" => "[FILTERED]", "password_confirmation" => "[FILTERED]"}}}, "commit" => "Create Account"}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/registrations_controller.rb:12:in 'RegistrationsController#create'
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email_address" = 'test@t.com' LIMIT 1 /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/registrations_controller.rb:12:in 'RegistrationsController#create'
+  [1m[36mHousehold Create (0.7ms)[0m  [1m[32mINSERT INTO "households" ("name", "invite_token", "invite_token_expires_at", "reminder_thresholds", "created_at", "updated_at") VALUES ('Bob family', '7xU2keGVTlDA5DLaeE5jqCpQd4ApJElmZhSfNGfxXDs', '2026-05-21 01:42:04.071509', '[30,7,1]', '2026-05-14 01:42:04.071446', '2026-05-14 01:42:04.071446') RETURNING "id" /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/registrations_controller.rb:12:in 'RegistrationsController#create'
+  [1m[36mUser Create (0.8ms)[0m  [1m[32mINSERT INTO "users" ("email_address", "password_digest", "created_at", "updated_at", "household_id", "invited_by_user_id", "name") VALUES ('test@t.com', '$2a$12$4b5chsfo0edxCfybsKaSKOC6hqyKn4hOypMOx9WU1kODKhOzHSq7q', '2026-05-14 01:42:04.073210', '2026-05-14 01:42:04.073210', 4, NULL, 'bob') RETURNING "id" /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/registrations_controller.rb:12:in 'RegistrationsController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/registrations_controller.rb:12:in 'RegistrationsController#create'
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."household_id" = 4 ORDER BY "users"."id" ASC LIMIT 1 /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/registrations_controller.rb:13:in 'RegistrationsController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mSession Create (1.0ms)[0m  [1m[32mINSERT INTO "sessions" ("user_id", "ip_address", "user_agent", "created_at", "updated_at") VALUES (4, '127.0.0.1', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0', '2026-05-14 01:42:04.078488', '2026-05-14 01:42:04.078488') RETURNING "id" /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*action='create',application='MyWarranties',controller='registrations'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:46:in 'Authentication#start_new_session_for'
+Redirected to http://127.0.0.1:3000/dashboard
+↳ app/controllers/registrations_controller.rb:15:in 'RegistrationsController#create'
+Completed 302 Found in 253ms (ActiveRecord: 6.2ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for 127.0.0.1 at 2026-05-14 11:42:04 +1000
+Processing by ItemsController#index as TURBO_STREAM
+  [1m[36mSession Load (0.4ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."id" = 10 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:29:in 'Authentication#find_session_by_cookie'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = 4 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/concerns/authentication.rb:42:in 'Authentication#current_user'
+  [1m[36mHousehold Load (0.4ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 4 LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/controllers/items_controller.rb:23:in 'ItemsController#index'
+  Rendering items/index.turbo_stream.erb
+  [1m[36mItem Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "items" WHERE "items"."household_id" = 4 AND "items"."is_archived" = FALSE /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:3
+  [1m[36mItem Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "items" WHERE "items"."household_id" = 4 AND "items"."is_archived" = FALSE LIMIT 1 /*action='index',application='MyWarranties',controller='items'*/[0m
+  ↳ app/views/items/_items_table.html.erb:10
+  Rendered items/_items_table.html.erb (Duration: 1.7ms | GC: 0.0ms)
+  Rendered items/index.turbo_stream.erb (Duration: 1.8ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 1.2ms | ActiveRecord: 1.8ms (5 queries, 0 cached) | GC: 0.0ms)
+
+

@@ -1,8 +1,10 @@
 class ItemsController < ApplicationController
   before_action :set_item, only: [:show, :edit, :update, :destroy, :archive, :unarchive]
+  after_action :verify_authorized, except: :index
+  after_action :verify_policy_scoped, only: :index
   
   def index
-    @items = current_user.household.items
+    @items = policy_scope(Item)
     
     # Apply filters
     @items = @items.active unless params[:show_archived] == 'true'
@@ -27,14 +29,17 @@ class ItemsController < ApplicationController
   end
 
   def show
+    authorize @item
   end
 
   def new
     @item = current_user.household.items.build
+    authorize @item
   end
 
   def create
     @item = current_user.household.items.build(item_params)
+    authorize @item
     
     if @item.save
       redirect_to @item, notice: "Item was successfully created."
@@ -44,9 +49,11 @@ class ItemsController < ApplicationController
   end
 
   def edit
+    authorize @item
   end
 
   def update
+    authorize @item
     if @item.update(item_params)
       redirect_to @item, notice: "Item was successfully updated."
     else
@@ -55,16 +62,19 @@ class ItemsController < ApplicationController
   end
 
   def destroy
+    authorize @item
     @item.destroy
     redirect_to items_path, notice: "Item was successfully deleted."
   end
 
   def archive
+    authorize @item
     @item.update(is_archived: true)
     redirect_to @item, notice: "Item was archived."
   end
 
   def unarchive
+    authorize @item
     @item.update(is_archived: false)
     redirect_to @item, notice: "Item was unarchived."
   end
@@ -72,7 +82,7 @@ class ItemsController < ApplicationController
   private
 
   def set_item
-    @item = current_user.household.items.find(params[:id])
+    @item = policy_scope(Item).find(params[:id])
   end
 
   def item_params

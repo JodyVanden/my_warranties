@@ -77,3 +77,5 @@ group :test do
   gem "database_cleaner-active_record", "~> 2.2"
   gem "timecop", "~> 0.9.10"
 end
+
+gem "pundit-matchers", "~> 4.0", group: :test
