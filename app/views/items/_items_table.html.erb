@@ -24,7 +24,7 @@
         <% days_remaining = (item.warranty_expires_on - Date.today).to_i %>
         <tr style="border-bottom: 1px solid #dee2e6; <%= 'background: #f8f9fa;' if item.is_archived %>">
           <td style="padding: 12px;">
-            <%= link_to item.name, item_path(item), style: "font-weight: bold; text-decoration: none; color: #007bff;" %>
+            <%= link_to item.name, item_path(item), data: { turbo_frame: "_top" }, style: "font-weight: bold; text-decoration: none; color: #007bff;" %>
             <% if item.is_archived %>
               <span style="background: #6c757d; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; margin-left: 5px;">ARCHIVED</span>
             <% end %>
@@ -53,8 +53,8 @@
             <% end %>
           </td>
           <td style="padding: 12px;">
-            <%= link_to "View", item_path(item), style: "color: #007bff; text-decoration: none; margin-right: 8px;" %>
-            <%= link_to "Edit", edit_item_path(item), style: "color: #6c757d; text-decoration: none; margin-right: 8px;" %>
+            <%= link_to "View", item_path(item), data: { turbo_frame: "_top" }, style: "color: #007bff; text-decoration: none; margin-right: 8px;" %>
+            <%= link_to "Edit", edit_item_path(item), data: { turbo_frame: "_top" }, style: "color: #6c757d; text-decoration: none; margin-right: 8px;" %>
             <%= link_to "Delete", item_path(item), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, style: "color: #dc3545; text-decoration: none;" %>
           </td>
         </tr>

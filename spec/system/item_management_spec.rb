@@ -63,6 +63,36 @@ RSpec.describe "Item Management", type: :system do
       expect(page).to have_content(item.category)
     end
 
+    it "navigates to item details from dashboard by clicking item name" do
+      visit dashboard_path
+
+      click_link "Test Item"
+
+      # Should navigate to full item page (not inside turbo frame)
+      expect(page).to have_current_path(item_path(item))
+      expect(page).to have_content("Test Item")
+      expect(page).to have_content("Test Brand")
+      expect(page).to have_content("Item Details")
+      expect(page).to have_content("Purchase Information")
+      expect(page).to have_content("Warranty Information")
+      expect(page).to have_link("Edit")
+      expect(page).to have_link("← Back to Dashboard")
+    end
+
+    it "navigates to item details from dashboard by clicking View button" do
+      visit dashboard_path
+
+      # Find the View link in the actions column
+      within("tr", text: "Test Item") do
+        click_link "View"
+      end
+
+      # Should navigate to full item page
+      expect(page).to have_current_path(item_path(item))
+      expect(page).to have_content("Test Item")
+      expect(page).to have_content("Item Details")
+    end
+
     it "shows warranty status" do
       active_item = create(:item, :active, household: household, name: "Active Warranty Item")
       expired_item = create(:item, :expired, household: household, name: "Expired Warranty Item")
