@@ -170,7 +170,7 @@ RSpec.describe "Items", type: :request do
 
       it "renders the new template with errors" do
         post items_path, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("Add New Item")
       end
     end
@@ -233,7 +233,7 @@ RSpec.describe "Items", type: :request do
 
       it "renders the edit template with errors" do
         patch item_path(item), params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("Edit Item")
       end
     end

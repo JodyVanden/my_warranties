@@ -77,7 +77,7 @@ RSpec.describe "Registrations", type: :request do
 
       it "renders the new template with errors" do
         post registration_path, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("Create Your Account")
       end
     end
