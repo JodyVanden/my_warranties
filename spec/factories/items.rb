@@ -28,6 +28,10 @@ FactoryBot.define do
       is_archived { true }
     end
     
+    trait :active do
+      warranty_expires_on { 6.months.from_now }
+    end
+    
     trait :expiring_soon do
       warranty_expires_on { 15.days.from_now }
     end

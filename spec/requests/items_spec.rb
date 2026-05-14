@@ -21,6 +21,72 @@ RSpec.describe "Items", type: :request do
       expect(response.body).to include("My Warranties Dashboard")
       expect(response.body).to include(household.name)
     end
+
+    context "with search query" do
+      let!(:laptop) { create(:item, household: household, name: "MacBook Pro", manufacturer: "Apple") }
+      let!(:phone) { create(:item, household: household, name: "iPhone", manufacturer: "Apple") }
+      let!(:tv) { create(:item, household: household, name: "Samsung TV", manufacturer: "Samsung") }
+
+      it "searches by name" do
+        get items_path, params: { query: "MacBook" }
+        expect(response.body).to include("MacBook Pro")
+        expect(response.body).not_to include("iPhone")
+        expect(response.body).not_to include("Samsung TV")
+      end
+
+      it "searches by manufacturer" do
+        get items_path, params: { query: "Apple" }
+        expect(response.body).to include("MacBook Pro")
+        expect(response.body).to include("iPhone")
+        expect(response.body).not_to include("Samsung TV")
+      end
+    end
+
+    context "with category filter" do
+      let!(:electronics) { create(:item, household: household, category: "Electronics") }
+      let!(:appliance) { create(:item, household: household, category: "Appliances") }
+
+      it "filters by category" do
+        get items_path, params: { category: "Electronics" }
+        expect(response.body).to include(electronics.name)
+        expect(response.body).not_to include(appliance.name)
+      end
+    end
+
+    context "with status filter" do
+      let!(:expiring) { create(:item, :expiring_soon, household: household) }
+      let!(:expired) { create(:item, :expired, household: household) }
+      let!(:active) { create(:item, :active, household: household) }
+
+      it "filters expiring soon items" do
+        get items_path, params: { status: "expiring_soon" }
+        expect(response.body).to include(expiring.name)
+        expect(response.body).not_to include(active.name)
+      end
+
+      it "filters expired items" do
+        get items_path, params: { status: "expired" }
+        expect(response.body).to include(expired.name)
+        expect(response.body).not_to include(active.name)
+      end
+    end
+
+    context "with archived items" do
+      let!(:active_item) { create(:item, household: household, is_archived: false) }
+      let!(:archived_item) { create(:item, household: household, is_archived: true) }
+
+      it "hides archived items by default" do
+        get items_path
+        expect(response.body).to include(active_item.name)
+        expect(response.body).not_to include(archived_item.name)
+      end
+
+      it "shows archived items when requested" do
+        get items_path, params: { show_archived: 'true' }
+        expect(response.body).to include(active_item.name)
+        expect(response.body).to include(archived_item.name)
+      end
+    end
   end
 
   describe "GET /dashboard" do
@@ -190,6 +256,46 @@ RSpec.describe "Items", type: :request do
       delete item_path(item)
       follow_redirect!
       expect(response.body).to include("Item was successfully deleted")
+    end
+  end
+
+  describe "PATCH /items/:id/archive" do
+    it "archives the item" do
+      patch archive_item_path(item)
+      item.reload
+      expect(item.is_archived).to be true
+    end
+
+    it "redirects to the item show page" do
+      patch archive_item_path(item)
+      expect(response).to redirect_to(item_path(item))
+    end
+
+    it "displays a success message" do
+      patch archive_item_path(item)
+      follow_redirect!
+      expect(response.body).to include("Item was archived")
+    end
+  end
+
+  describe "PATCH /items/:id/unarchive" do
+    let(:archived_item) { create(:item, household: household, is_archived: true) }
+
+    it "unarchives the item" do
+      patch unarchive_item_path(archived_item)
+      archived_item.reload
+      expect(archived_item.is_archived).to be false
+    end
+
+    it "redirects to the item show page" do
+      patch unarchive_item_path(archived_item)
+      expect(response).to redirect_to(item_path(archived_item))
+    end
+
+    it "displays a success message" do
+      patch unarchive_item_path(archived_item)
+      follow_redirect!
+      expect(response.body).to include("Item was unarchived")
     end
   end
 end
