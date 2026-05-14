@@ -1,0 +1,145 @@
+<div style="max-width: 1000px; margin: 0 auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1><%= @item.name %></h1>
+    <div>
+      <%= link_to "Edit", edit_item_path(@item), style: "background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-right: 10px;" %>
+      <%= link_to "← Back to Dashboard", items_path %>
+    </div>
+  </div>
+
+  <% days_remaining = (@item.warranty_expires_on - Date.today).to_i %>
+  <% if days_remaining <= 30 && days_remaining >= 0 %>
+    <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 20px;">
+      <strong>⚠️ Warranty Expiring Soon!</strong><br>
+      Only <%= pluralize(days_remaining, "day") %> remaining until warranty expires.
+    </div>
+  <% elsif days_remaining < 0 %>
+    <div style="background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin-bottom: 20px;">
+      <strong>❌ Warranty Expired</strong><br>
+      This item's warranty expired <%= pluralize(days_remaining.abs, "day") %> ago.
+    </div>
+  <% else %>
+    <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin-bottom: 20px;">
+      <strong>✓ Warranty Active</strong><br>
+      <%= pluralize(days_remaining, "day") %> remaining
+    </div>
+  <% end %>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    <div>
+      <h2 style="border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-bottom: 20px;">Item Details</h2>
+      
+      <div style="margin-bottom: 15px;">
+        <strong>Category:</strong><br>
+        <span style="background: #e7f3ff; padding: 5px 10px; border-radius: 3px; display: inline-block; margin-top: 5px;">
+          <%= @item.category %>
+        </span>
+      </div>
+
+      <% if @item.manufacturer.present? %>
+        <div style="margin-bottom: 15px;">
+          <strong>Manufacturer:</strong><br>
+          <%= @item.manufacturer %>
+        </div>
+      <% end %>
+
+      <% if @item.serial_number.present? %>
+        <div style="margin-bottom: 15px;">
+          <strong>Serial Number:</strong><br>
+          <code style="background: #f8f9fa; padding: 5px 10px; border-radius: 3px; display: inline-block; margin-top: 5px;">
+            <%= @item.serial_number %>
+          </code>
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <h2 style="border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-bottom: 20px;">Purchase Information</h2>
+      
+      <div style="margin-bottom: 15px;">
+        <strong>Purchase Date:</strong><br>
+        <%= @item.purchase_date.strftime("%B %d, %Y") %>
+      </div>
+
+      <% if @item.price.present? %>
+        <div style="margin-bottom: 15px;">
+          <strong>Purchase Price:</strong><br>
+          <%= number_to_currency(@item.price) %>
+        </div>
+      <% end %>
+
+      <% if @item.store.present? %>
+        <div style="margin-bottom: 15px;">
+          <strong>Store / Retailer:</strong><br>
+          <%= @item.store %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div style="margin-top: 30px;">
+    <h2 style="border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-bottom: 20px;">Warranty Information</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+        <div style="color: #6c757d; font-size: 14px; margin-bottom: 5px;">Duration</div>
+        <div style="font-size: 24px; font-weight: bold;">
+          <%= @item.warranty_duration_months %> months
+        </div>
+      </div>
+
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+        <div style="color: #6c757d; font-size: 14px; margin-bottom: 5px;">Expires On</div>
+        <div style="font-size: 20px; font-weight: bold;">
+          <%= @item.warranty_expires_on.strftime("%B %d, %Y") %>
+        </div>
+      </div>
+
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+        <div style="color: #6c757d; font-size: 14px; margin-bottom: 5px;">Days Remaining</div>
+        <div style="font-size: 24px; font-weight: bold; color: <%= days_remaining < 0 ? '#dc3545' : days_remaining <= 30 ? '#ffc107' : '#28a745' %>;">
+          <%= days_remaining %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if @item.receipt.attached? %>
+    <div style="margin-top: 30px;">
+      <h2 style="border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-bottom: 20px;">Receipt</h2>
+      
+      <div style="background: #f8f9fa; padding: 20px; border-radius: 5px;">
+        <div style="margin-bottom: 15px;">
+          <strong>File:</strong> <%= @item.receipt.filename %><br>
+          <strong>Size:</strong> <%= number_to_human_size(@item.receipt.byte_size) %><br>
+          <strong>Type:</strong> <%= @item.receipt.content_type %>
+        </div>
+
+        <%= link_to "📥 Download Receipt", rails_blob_path(@item.receipt, disposition: "attachment"), style: "background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;" %>
+        
+        <% if @item.receipt.content_type.start_with?('image/') %>
+          <div style="margin-top: 20px; border: 1px solid #dee2e6; border-radius: 5px; overflow: hidden;">
+            <%= image_tag @item.receipt, style: "width: 100%; height: auto;" %>
+          </div>
+        <% elsif @item.receipt.content_type == 'application/pdf' %>
+          <div style="margin-top: 20px;">
+            <p style="color: #6c757d;">PDF receipt available for download.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @item.notes.present? %>
+    <div style="margin-top: 30px;">
+      <h2 style="border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-bottom: 20px;">Notes</h2>
+      <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; white-space: pre-wrap;">
+        <%= @item.notes %>
+      </div>
+    </div>
+  <% end %>
+
+  <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6;">
+    <%= link_to "Delete Item", item_path(@item), data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this item? This action cannot be undone." }, style: "color: #dc3545; text-decoration: none;" %>
+  </div>
+</div>

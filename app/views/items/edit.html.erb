@@ -1,0 +1,8 @@
+<div style="max-width: 800px; margin: 0 auto;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Edit Item</h1>
+    <%= link_to "← Back to Item", @item %>
+  </div>
+
+  <%= render "form", item: @item %>
+</div>

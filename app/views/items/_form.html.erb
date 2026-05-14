@@ -1,0 +1,78 @@
+<%= form_with model: @item do |form| %>
+  <% if @item.errors.any? %>
+    <div style="color: red; background: #f8d7da; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+      <h2><%= pluralize(@item.errors.count, "error") %> prohibited this item from being saved:</h2>
+      <ul>
+        <% @item.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :name, "Item Name" %><br>
+    <%= form.text_field :name, required: true, placeholder: "e.g., MacBook Pro", style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :category %><br>
+    <%= form.select :category, Item::CATEGORIES, { prompt: "Select a category" }, { required: true, style: "width: 100%; padding: 8px;" } %>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :manufacturer %><br>
+    <%= form.text_field :manufacturer, placeholder: "e.g., Apple", style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :serial_number %><br>
+    <%= form.text_field :serial_number, placeholder: "e.g., SN123456789", style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+    <div>
+      <%= form.label :purchase_date %><br>
+      <%= form.date_field :purchase_date, required: true, style: "width: 100%; padding: 8px;" %>
+    </div>
+
+    <div>
+      <%= form.label :price, "Purchase Price" %><br>
+      <%= form.number_field :price, step: 0.01, placeholder: "0.00", style: "width: 100%; padding: 8px;" %>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :store, "Store / Retailer" %><br>
+    <%= form.text_field :store, placeholder: "e.g., Best Buy", style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :warranty_duration_months, "Warranty Duration (months)" %><br>
+    <%= form.number_field :warranty_duration_months, required: true, min: 0, placeholder: "12", style: "width: 100%; padding: 8px;" %>
+    <small style="color: #6c757d;">Enter the warranty period in months (e.g., 12 for 1 year, 24 for 2 years)</small>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <%= form.label :receipt, "Upload Receipt (PDF or Image)" %><br>
+    <%= form.file_field :receipt, accept: "image/png,image/jpeg,image/jpg,image/gif,application/pdf", style: "width: 100%; padding: 8px;" %>
+    <small style="color: #6c757d;">Max file size: 10MB. Formats: PNG, JPG, GIF, PDF</small>
+    
+    <% if @item.receipt.attached? %>
+      <div style="margin-top: 10px; padding: 10px; background: #e7f3ff; border-radius: 5px;">
+        Current receipt: <strong><%= @item.receipt.filename %></strong> 
+        (<%= number_to_human_size(@item.receipt.byte_size) %>)
+      </div>
+    <% end %>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <%= form.label :notes %><br>
+    <%= form.text_area :notes, rows: 4, placeholder: "Additional notes about this item...", style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <div>
+    <%= form.submit style: "background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;" %>
+    <%= link_to "Cancel", items_path, style: "margin-left: 10px; padding: 10px 20px; text-decoration: none; color: #6c757d;" %>
+  </div>
+<% end %>
