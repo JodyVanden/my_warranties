@@ -1,6 +1,6 @@
 <h1>Create Your Account</h1>
 
-<%= form_with model: @household, url: registration_path, method: :post do |form| %>
+<%= form_with model: @household, url: registration_path, method: :post, data: { turbo: false } do |form| %>
   <% if @household.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(@household.errors.count, "error") %> prohibited this from being saved:</h2>
