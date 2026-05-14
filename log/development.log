@@ -129,3 +129,33 @@ FOREIGN KEY ("user_id")
   [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='MyWarranties'*/[0m
   [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='MyWarranties'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mUser Exists? (2.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email_address" = 'john@example.com' LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Create (2.3ms)[0m  [1m[32mINSERT INTO "households" ("name", "invite_token", "invite_token_expires_at", "reminder_thresholds", "created_at", "updated_at") VALUES ('Test Family', 'N2ZMNhYwKpbnH6UVZuPP6mWtCYOcxKDxADkBnKl8lDk', '2026-05-21 00:57:57.001841', '[30,7,1]', '2026-05-14 00:57:57.001703', '2026-05-14 00:57:57.001703') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mUser Create (1.5ms)[0m  [1m[32mINSERT INTO "users" ("email_address", "password_digest", "created_at", "updated_at", "household_id", "invited_by_user_id", "name") VALUES ('john@example.com', '$2a$12$67/Ig8oa.tIsQAify1WHjO8LTCajkVie0hVr1ojEl8sgWTAbz0VZm', '2026-05-14 00:57:57.005646', '2026-05-14 00:57:57.005646', 1, NULL, 'John Doe') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."household_id" = 1 /*application='MyWarranties'*/[0m
+  [1m[36mSession Load (3.0ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."user_id" = 1 /*application='MyWarranties'*/[0m
+  [1m[36mWarrantyNotification Load (2.8ms)[0m  [1m[34mSELECT "warranty_notifications".* FROM "warranty_notifications" WHERE "warranty_notifications"."user_id" = 1 /*application='MyWarranties'*/[0m
+  [1m[36mUser Destroy (0.9ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 1 /*application='MyWarranties'*/[0m
+  [1m[36mItem Load (2.9ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 1 /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Destroy (0.9ms)[0m  [1m[31mDELETE FROM "households" WHERE "households"."id" = 1 /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Create (1.7ms)[0m  [1m[32mINSERT INTO "households" ("name", "invite_token", "invite_token_expires_at", "reminder_thresholds", "created_at", "updated_at") VALUES ('Test Family', '5YdbcF0SdCL5CJm_1Ob1rMdgn6E4uR28pq8WFeHVPA8', '2026-05-21 00:58:04.738848', '[30,7,1]', '2026-05-14 00:58:04.738760', '2026-05-14 00:58:04.738760') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mUser Exists? (2.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email_address" = 'jane@example.com' LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mUser Create (1.1ms)[0m  [1m[32mINSERT INTO "users" ("email_address", "password_digest", "created_at", "updated_at", "household_id", "invited_by_user_id", "name") VALUES ('jane@example.com', '$2a$12$N0Ae8Ymx/5RO/7xOkYai2eIN0fzxbPVf7HR159kcinvjjK5bBsdtO', '2026-05-14 00:58:05.006121', '2026-05-14 00:58:05.006121', 2, NULL, 'Jane Doe') RETURNING "id" /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email_address" = 'jane@example.com' LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Load (2.4ms)[0m  [1m[34mSELECT "households".* FROM "households" WHERE "households"."id" = 2 LIMIT 1 /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='MyWarranties'*/[0m
+  [1m[36mUser Load (1.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."household_id" = 2 /*application='MyWarranties'*/[0m
+  [1m[36mSession Load (0.7ms)[0m  [1m[34mSELECT "sessions".* FROM "sessions" WHERE "sessions"."user_id" = 2 /*application='MyWarranties'*/[0m
+  [1m[36mWarrantyNotification Load (1.1ms)[0m  [1m[34mSELECT "warranty_notifications".* FROM "warranty_notifications" WHERE "warranty_notifications"."user_id" = 2 /*application='MyWarranties'*/[0m
+  [1m[36mUser Destroy (0.5ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = 2 /*application='MyWarranties'*/[0m
+  [1m[36mItem Load (1.2ms)[0m  [1m[34mSELECT "items".* FROM "items" WHERE "items"."household_id" = 2 /*application='MyWarranties'*/[0m
+  [1m[36mHousehold Destroy (0.7ms)[0m  [1m[31mDELETE FROM "households" WHERE "households"."id" = 2 /*application='MyWarranties'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='MyWarranties'*/[0m
