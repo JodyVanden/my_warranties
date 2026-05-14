@@ -43,8 +43,8 @@ RSpec.describe "Items", type: :request do
     end
 
     context "with category filter" do
-      let!(:electronics) { create(:item, household: household, category: "Electronics") }
-      let!(:appliance) { create(:item, household: household, category: "Appliances") }
+      let!(:electronics) { create(:item, household: household, category: "Electronics", name: "Electronics Item") }
+      let!(:appliance) { create(:item, household: household, category: "Appliances", name: "Appliance Item") }
 
       it "filters by category" do
         get items_path, params: { category: "Electronics" }
@@ -54,9 +54,9 @@ RSpec.describe "Items", type: :request do
     end
 
     context "with status filter" do
-      let!(:expiring) { create(:item, :expiring_soon, household: household) }
-      let!(:expired) { create(:item, :expired, household: household) }
-      let!(:active) { create(:item, :active, household: household) }
+      let!(:expiring) { create(:item, :expiring_soon, household: household, name: "Warranty Expiring Item") }
+      let!(:expired) { create(:item, :expired, household: household, name: "Warranty Expired Item") }
+      let!(:active) { create(:item, :active, household: household, name: "Warranty Active Item") }
 
       it "filters expiring soon items" do
         get items_path, params: { status: "expiring_soon" }
@@ -97,11 +97,13 @@ RSpec.describe "Items", type: :request do
   end
 
   describe "GET /items/:id" do
+    let!(:item) { create(:item, household: household, category: "Electronics") }
+    
     it "displays the item details" do
       get item_path(item)
       expect(response).to have_http_status(:success)
       expect(response.body).to include(item.name)
-      expect(response.body).to include(item.category)
+      expect(response.body).to include("Electronics")
     end
   end
 
