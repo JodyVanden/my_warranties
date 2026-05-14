@@ -30,32 +30,35 @@
   <%= link_to "➕ Add New Item", new_item_path, style: "background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;" %>
 </div>
 
-<%= form_with url: items_path, method: :get, data: { turbo_frame: "items_list", turbo_action: "advance" }, style: "background: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 20px;" do |f| %>
+<%= form_with url: items_path, method: :get, data: { controller: "auto-submit", turbo_frame: "items_list", turbo_action: "advance" }, style: "background: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 20px;" do |f| %>
   <h3 style="margin-top: 0;">🔍 Search & Filter</h3>
   
   <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
     <div>
       <%= f.label :query, "Search" %><br>
-      <%= f.text_field :query, value: params[:query], placeholder: "Search by name, manufacturer, serial number, or store...", style: "width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px;" %>
+      <%= f.text_field :query, value: params[:query], placeholder: "Search by name, manufacturer, serial number, or store...", data: { action: "input->auto-submit#submit" }, style: "width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px;" %>
     </div>
     
     <div>
       <%= f.label :category, "Category" %><br>
-      <%= f.select :category, options_for_select([["All Categories", ""]] + Item::CATEGORIES.map { |c| [c, c] }, params[:category]), {}, style: "width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px;" %>
+      <%= f.select :category, options_for_select([["All Categories", ""]] + Item::CATEGORIES.map { |c| [c, c] }, params[:category]), {}, data: { action: "change->auto-submit#submitNow" }, style: "width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px;" %>
     </div>
     
     <div>
       <%= f.label :status, "Status" %><br>
-      <%= f.select :status, options_for_select([["All", ""], ["Expiring Soon", "expiring_soon"], ["Expired", "expired"]], params[:status]), {}, style: "width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px;" %>
+      <%= f.select :status, options_for_select([["All", ""], ["Expiring Soon", "expiring_soon"], ["Expired", "expired"]], params[:status]), {}, data: { action: "change->auto-submit#submitNow" }, style: "width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px;" %>
     </div>
   </div>
   
   <div style="display: flex; gap: 10px; align-items: center;">
-    <%= f.submit "Search", style: "background: #007bff; color: white; padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" %>
+    <noscript>
+      <%= f.submit "Search", style: "background: #007bff; color: white; padding: 8px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" %>
+    </noscript>
+    <%= f.submit "Search", style: "display: none;", data: { "auto-submit-target": "submitButton" } %>
     <%= link_to "Clear Filters", items_path, style: "color: #6c757d; text-decoration: none;" %>
     
     <div style="margin-left: auto;">
-      <%= f.check_box :show_archived, { checked: params[:show_archived] == 'true' }, 'true', 'false' %>
+      <%= f.check_box :show_archived, { checked: params[:show_archived] == 'true', data: { action: "change->auto-submit#submitNow" } }, 'true', 'false' %>
       <%= f.label :show_archived, "Show Archived Items", style: "margin-left: 5px;" %>
     </div>
   </div>
