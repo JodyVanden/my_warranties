@@ -13,10 +13,9 @@ Rails.application.routes.draw do
   end
   
   # Root paths
-  root "sessions#new"
-  
-  # Authenticated root - after login, redirect here
-  get "dashboard", to: "items#index", as: :dashboard
+  # For authenticated users, show the dashboard
+  # For unauthenticated users, they'll be redirected to login by the authentication concern
+  root "items#index"
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

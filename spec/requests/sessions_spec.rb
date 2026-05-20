@@ -16,7 +16,7 @@ RSpec.describe "Sessions", type: :request do
     context "with valid credentials" do
       it "signs the user in" do
         post session_path, params: { email_address: user.email_address, password: "password123" }
-        expect(response).to redirect_to(dashboard_path)
+        expect(response).to redirect_to(root_path)
         expect(response.cookies["session_id"]).to be_present
       end
 

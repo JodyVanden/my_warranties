@@ -12,7 +12,7 @@ class RegistrationsController < ApplicationController
     if @household.save
       @user = @household.users.first
       start_new_session_for @user
-      redirect_to dashboard_path, notice: "Welcome! Your account has been created."
+      redirect_to root_path, notice: "Welcome! Your account has been created."
     else
       render :new, status: :unprocessable_entity
     end

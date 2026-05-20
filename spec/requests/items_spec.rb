@@ -18,7 +18,7 @@ RSpec.describe "Items", type: :request do
 
     it "displays the dashboard" do
       get items_path
-      expect(response.body).to include("My Warranties Dashboard")
+      expect(response.body).to include("My Warranties")
       expect(response.body).to include(household.name)
     end
 
@@ -89,9 +89,9 @@ RSpec.describe "Items", type: :request do
     end
   end
 
-  describe "GET /dashboard" do
+  describe "GET /" do
     it "returns http success" do
-      get dashboard_path
+      get root_path
       expect(response).to have_http_status(:success)
     end
   end
@@ -111,7 +111,7 @@ RSpec.describe "Items", type: :request do
     it "displays the new item form" do
       get new_item_path
       expect(response).to have_http_status(:success)
-      expect(response.body).to include("Add New Item")
+      expect(response.body).to include("New Item")
     end
   end
 
@@ -173,7 +173,7 @@ RSpec.describe "Items", type: :request do
       it "renders the new template with errors" do
         post items_path, params: invalid_params
         expect(response).to have_http_status(:unprocessable_content)
-        expect(response.body).to include("Add New Item")
+        expect(response.body).to include("New Item")
       end
     end
   end

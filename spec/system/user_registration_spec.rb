@@ -13,17 +13,17 @@ RSpec.describe "User Registration", type: :system do
 
     fill_in "Household Name", with: "Johnson Family"
     fill_in "Your Name", with: "Alice Johnson"
-    fill_in "Email address", with: "alice@example.com"
+    fill_in "Email Address", with: "alice@example.com"
     fill_in "Password", with: "securepassword123"
-    fill_in "Password confirmation", with: "securepassword123"
+    fill_in "Confirm Password", with: "securepassword123"
 
     click_button "Create Account"
 
-    expect(page).to have_current_path(dashboard_path)
+    expect(page).to have_current_path(root_path)
     expect(page).to have_content("Welcome! Your account has been created.")
-    expect(page).to have_content("My Warranties Dashboard")
-    expect(page).to have_content("Welcome, Alice Johnson!")
-    expect(page).to have_content("Household: Johnson Family")
+    expect(page).to have_content("My Warranties")
+    expect(page).to have_content("Welcome, Alice Johnson")
+    expect(page).to have_content("Johnson Family")
   end
 
   it "shows validation errors for invalid input" do
@@ -31,9 +31,9 @@ RSpec.describe "User Registration", type: :system do
 
     fill_in "Household Name", with: ""
     fill_in "Your Name", with: ""
-    fill_in "Email address", with: "invalid-email"
+    fill_in "Email Address", with: "invalid-email"
     fill_in "Password", with: "short"
-    fill_in "Password confirmation", with: "different"
+    fill_in "Confirm Password", with: "different"
 
     click_button "Create Account"
 
@@ -48,9 +48,9 @@ RSpec.describe "User Registration", type: :system do
 
     fill_in "Household Name", with: "New Family"
     fill_in "Your Name", with: "Bob Smith"
-    fill_in "Email address", with: "existing@example.com"
+    fill_in "Email Address", with: "existing@example.com"
     fill_in "Password", with: "password123"
-    fill_in "Password confirmation", with: "password123"
+    fill_in "Confirm Password", with: "password123"
 
     click_button "Create Account"
 

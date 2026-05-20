@@ -1,0 +1,51 @@
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files (except templates).
+/.env*
+!/.env*.erb
+
+# Ignore all logfiles and tempfiles.
+/log/*
+!/log/.keep
+/tmp/
+/storage/*
+!/storage/.keep
+
+# Ignore assets.
+/app/assets/builds/
+/public/assets
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key
+
+# Ignore database files
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Ignore test coverage reports
+/coverage
+
+# Ignore node modules
+/node_modules
+
+# Ignore yarn files
+/yarn-error.log
+yarn-debug.log*
+.yarn-integrity
+
+# Ignore macOS files
+.DS_Store
+
+# Ignore editor and IDE files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Ignore OpenCode/Claude configuration (keep in local environment only)
+/.opencode/
+/.claude/
+/.agents/
+/opencode.json

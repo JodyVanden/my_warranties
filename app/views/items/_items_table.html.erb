@@ -1,76 +1,164 @@
-<h2>
-  <%= @items.count %> 
-  <%= params[:show_archived] == 'true' ? 'Items' : 'Active Items' %>
-  <% if params[:query].present? || params[:category].present? || params[:status].present? %>
-    (Filtered)
-  <% end %>
-</h2>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+  <!-- Table Header -->
+  <div class="px-6 py-4 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
+    <h2 class="text-lg font-semibold text-gray-900">
+      <%= @items.count %> 
+      <%= params[:show_archived] == 'true' ? 'Items' : 'Active Items' %>
+      <% if params[:query].present? || params[:category].present? || params[:status].present? %>
+        <span class="text-sm font-normal text-gray-600">(Filtered)</span>
+      <% end %>
+    </h2>
+    <%= link_to new_item_path, class: "inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+      </svg>
+      Add New Item
+    <% end %>
+  </div>
 
-<% if @items.any? %>
-  <table style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-    <thead>
-      <tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
-        <th style="padding: 12px; text-align: left;">Name</th>
-        <th style="padding: 12px; text-align: left;">Category</th>
-        <th style="padding: 12px; text-align: left;">Manufacturer</th>
-        <th style="padding: 12px; text-align: left;">Purchase Date</th>
-        <th style="padding: 12px; text-align: left;">Warranty Expires</th>
-        <th style="padding: 12px; text-align: left;">Status</th>
-        <th style="padding: 12px; text-align: left;">Actions</th>
-      </tr>
-    </thead>
-    <tbody>
+  <% if @items.any? %>
+    <!-- Desktop Table -->
+    <div class="hidden md:block overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Manufacturer</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Purchase Date</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expires</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <% @items.each do |item| %>
+            <% days_remaining = (item.warranty_expires_on - Date.today).to_i %>
+            <tr class="hover:bg-gray-50 transition-colors <%= 'bg-gray-50' if item.is_archived %>">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <%= link_to item.name, item_path(item), data: { turbo_frame: "_top" }, class: "text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors" %>
+                <% if item.is_archived %>
+                  <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">ARCHIVED</span>
+                <% end %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                  <%= item.category %>
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= item.manufacturer || '-' %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= item.purchase_date.strftime("%b %d, %Y") %></td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= item.warranty_expires_on.strftime("%b %d, %Y") %></td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <% if days_remaining < 0 %>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                    ❌ Expired
+                  </span>
+                <% elsif days_remaining <= 30 %>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                    ⚠️ <%= days_remaining %>d left
+                  </span>
+                <% else %>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    ✓ Active
+                  </span>
+                <% end %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <div class="flex gap-3">
+                  <%= link_to "View", item_path(item), data: { turbo_frame: "_top" }, class: "text-blue-600 hover:text-blue-900 transition-colors" %>
+                  <%= link_to "Edit", edit_item_path(item), data: { turbo_frame: "_top" }, class: "text-gray-600 hover:text-gray-900 transition-colors" %>
+                  <%= link_to "Delete", item_path(item), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-red-600 hover:text-red-900 transition-colors" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Cards -->
+    <div class="md:hidden divide-y divide-gray-200">
       <% @items.each do |item| %>
         <% days_remaining = (item.warranty_expires_on - Date.today).to_i %>
-        <tr style="border-bottom: 1px solid #dee2e6; <%= 'background: #f8f9fa;' if item.is_archived %>">
-          <td style="padding: 12px;">
-            <%= link_to item.name, item_path(item), data: { turbo_frame: "_top" }, style: "font-weight: bold; text-decoration: none; color: #007bff;" %>
-            <% if item.is_archived %>
-              <span style="background: #6c757d; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; margin-left: 5px;">ARCHIVED</span>
-            <% end %>
-          </td>
-          <td style="padding: 12px;">
-            <span style="background: #e7f3ff; padding: 4px 8px; border-radius: 3px; font-size: 13px;">
-              <%= item.category %>
-            </span>
-          </td>
-          <td style="padding: 12px;"><%= item.manufacturer || '-' %></td>
-          <td style="padding: 12px;"><%= item.purchase_date.strftime("%b %d, %Y") %></td>
-          <td style="padding: 12px;"><%= item.warranty_expires_on.strftime("%b %d, %Y") %></td>
-          <td style="padding: 12px;">
-            <% if days_remaining < 0 %>
-              <span style="background: #dc3545; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px; font-weight: bold;">
-                ❌ Expired
+        <div class="p-4 <%= 'bg-gray-50' if item.is_archived %>">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex-1">
+              <%= link_to item.name, item_path(item), data: { turbo_frame: "_top" }, class: "text-base font-medium text-blue-600 hover:text-blue-800" %>
+              <% if item.is_archived %>
+                <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">ARCHIVED</span>
+              <% end %>
+            </div>
+            <div>
+              <% if days_remaining < 0 %>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                  Expired
+                </span>
+              <% elsif days_remaining <= 30 %>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                  <%= days_remaining %>d
+                </span>
+              <% else %>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  Active
+                </span>
+              <% end %>
+            </div>
+          </div>
+          
+          <div class="space-y-2 mb-3">
+            <div class="flex items-center text-sm">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                <%= item.category %>
               </span>
-            <% elsif days_remaining <= 30 %>
-              <span style="background: #ffc107; color: #000; padding: 4px 8px; border-radius: 3px; font-size: 12px; font-weight: bold;">
-                ⚠️ <%= days_remaining %>d left
-              </span>
-            <% else %>
-              <span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 3px; font-size: 12px; font-weight: bold;">
-                ✓ Active
-              </span>
-            <% end %>
-          </td>
-          <td style="padding: 12px;">
-            <%= link_to "View", item_path(item), data: { turbo_frame: "_top" }, style: "color: #007bff; text-decoration: none; margin-right: 8px;" %>
-            <%= link_to "Edit", edit_item_path(item), data: { turbo_frame: "_top" }, style: "color: #6c757d; text-decoration: none; margin-right: 8px;" %>
-            <%= link_to "Delete", item_path(item), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, style: "color: #dc3545; text-decoration: none;" %>
-          </td>
-        </tr>
+              <span class="ml-2 text-gray-600"><%= item.manufacturer || '-' %></span>
+            </div>
+            <div class="text-xs text-gray-500">
+              <span class="block">Purchased: <%= item.purchase_date.strftime("%b %d, %Y") %></span>
+              <span class="block">Expires: <%= item.warranty_expires_on.strftime("%b %d, %Y") %></span>
+            </div>
+          </div>
+          
+          <div class="flex gap-3 text-sm">
+            <%= link_to "View", item_path(item), data: { turbo_frame: "_top" }, class: "text-blue-600 hover:text-blue-900" %>
+            <%= link_to "Edit", edit_item_path(item), data: { turbo_frame: "_top" }, class: "text-gray-600 hover:text-gray-900" %>
+            <%= link_to "Delete", item_path(item), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-red-600 hover:text-red-900" %>
+          </div>
+        </div>
       <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <div style="background: #f8f9fa; padding: 40px; text-align: center; border-radius: 5px;">
-    <p style="color: #6c757d; font-size: 18px; margin: 0;">
-      <% if params[:query].present? || params[:category].present? || params[:status].present? %>
-        No items found matching your search criteria.
-      <% elsif params[:show_archived] == 'true' %>
-        No archived items yet.
-      <% else %>
-        No items yet. Add your first warranty-backed item to get started!
+    </div>
+  <% else %>
+    <!-- Empty State -->
+    <div class="px-6 py-12 text-center">
+      <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+      </svg>
+      <h3 class="mt-2 text-sm font-medium text-gray-900">
+        <% if params[:query].present? || params[:category].present? || params[:status].present? %>
+          No items found
+        <% elsif params[:show_archived] == 'true' %>
+          No archived items yet
+        <% else %>
+          No items yet
+        <% end %>
+      </h3>
+      <p class="mt-1 text-sm text-gray-500">
+        <% if params[:query].present? || params[:category].present? || params[:status].present? %>
+          Try adjusting your search or filter criteria.
+        <% else %>
+          Get started by adding your first warranty-backed item.
+        <% end %>
+      </p>
+      <% unless params[:query].present? || params[:category].present? || params[:status].present? || params[:show_archived] == 'true' %>
+        <div class="mt-6">
+          <%= link_to new_item_path, class: "inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors" do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Add Your First Item
+          <% end %>
+        </div>
       <% end %>
-    </p>
-  </div>
-<% end %>
+    </div>
+  <% end %>
+</div>

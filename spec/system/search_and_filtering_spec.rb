@@ -18,17 +18,17 @@ RSpec.describe "Search and Filtering", type: :system do
     create(:item, :archived, household: household, name: "Test Archived Item", category: "Electronics")
 
     visit new_session_path
-    fill_in "Email address", with: user.email_address
+    fill_in "Email Address", with: user.email_address
     fill_in "Password", with: "password123"
-    click_button "Sign in"
+    click_button "Sign In"
   end
 
   describe "Text Search" do
     it "searches by item name" do
-      visit dashboard_path
+      visit root_path
 
       fill_in "Search", with: "Laptop"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Dell Laptop")
       expect(page).not_to have_content("Test Samsung TV")
@@ -36,20 +36,20 @@ RSpec.describe "Search and Filtering", type: :system do
     end
 
     it "searches by manufacturer" do
-      visit dashboard_path
+      visit root_path
 
       fill_in "Search", with: "Samsung"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Samsung TV")
       expect(page).not_to have_content("Test Dell Laptop")
     end
 
     it "searches by store" do
-      visit dashboard_path
+      visit root_path
 
       fill_in "Search", with: "Home Depot"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test DeWalt Drill")
       expect(page).not_to have_content("Test Dell Laptop")
@@ -57,10 +57,10 @@ RSpec.describe "Search and Filtering", type: :system do
     end
 
     it "shows all items when search is cleared" do
-      visit dashboard_path
+      visit root_path
 
       fill_in "Search", with: "Laptop"
-      click_button "Search"
+      click_button "Search", match: :first
       expect(page).to have_content("Test Dell Laptop")
       expect(page).not_to have_content("Test Samsung TV")
 
@@ -74,10 +74,10 @@ RSpec.describe "Search and Filtering", type: :system do
 
   describe "Category Filter" do
     it "filters by Electronics category" do
-      visit dashboard_path
+      visit root_path
 
       select "Electronics", from: "Category"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Dell Laptop")
       expect(page).to have_content("Test Samsung TV")
@@ -85,10 +85,10 @@ RSpec.describe "Search and Filtering", type: :system do
     end
 
     it "filters by Tools category" do
-      visit dashboard_path
+      visit root_path
 
       select "Tools", from: "Category"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test DeWalt Drill")
       expect(page).not_to have_content("Test Dell Laptop")
@@ -96,15 +96,15 @@ RSpec.describe "Search and Filtering", type: :system do
     end
 
     it "shows all categories when 'All Categories' is selected" do
-      visit dashboard_path
+      visit root_path
 
       select "Electronics", from: "Category"
-      click_button "Search"
+      click_button "Search", match: :first
       expect(page).to have_content("Test Dell Laptop")
       expect(page).not_to have_content("Test DeWalt Drill")
 
       select "All Categories", from: "Category"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Dell Laptop")
       expect(page).to have_content("Test DeWalt Drill")
@@ -113,10 +113,10 @@ RSpec.describe "Search and Filtering", type: :system do
 
   describe "Status Filter" do
     it "filters by expiring soon status" do
-      visit dashboard_path
+      visit root_path
 
       select "Expiring Soon", from: "Status"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Expiring Item")
       expect(page).not_to have_content("Test Dell Laptop")
@@ -124,10 +124,10 @@ RSpec.describe "Search and Filtering", type: :system do
     end
 
     it "filters by expired status" do
-      visit dashboard_path
+      visit root_path
 
       select "Expired", from: "Status"
-      click_button "Search"
+      click_button "Search", match: :first
 
       # Should show the expired item
       expect(page).to have_content("Test Expired Item")
@@ -144,17 +144,17 @@ RSpec.describe "Search and Filtering", type: :system do
 
   describe "Archive Filter" do
     it "does not show archived items by default" do
-      visit dashboard_path
+      visit root_path
 
       expect(page).to have_content("Test Dell Laptop")
       expect(page).not_to have_content("Test Archived Item")
     end
 
     it "shows archived items when checkbox is checked" do
-      visit dashboard_path
+      visit root_path
 
-      check "Show Archived Items"
-      click_button "Search"
+      check "Show Archived"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Dell Laptop")
       expect(page).to have_content("Test Archived Item")
@@ -163,11 +163,11 @@ RSpec.describe "Search and Filtering", type: :system do
 
   describe "Combined Filters" do
     it "applies multiple filters simultaneously" do
-      visit dashboard_path
+      visit root_path
 
       fill_in "Search", with: "Dell"
       select "Electronics", from: "Category"
-      click_button "Search"
+      click_button "Search", match: :first
 
       expect(page).to have_content("Test Dell Laptop")
       expect(page).not_to have_content("Test Samsung TV")

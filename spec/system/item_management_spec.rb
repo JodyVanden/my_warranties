@@ -9,14 +9,14 @@ RSpec.describe "Item Management", type: :system do
 
   before do
     visit new_session_path
-    fill_in "Email address", with: user.email_address
+    fill_in "Email Address", with: user.email_address
     fill_in "Password", with: "password123"
-    click_button "Sign in"
+    click_button "Sign In"
   end
 
   describe "Creating Items" do
     it "allows user to create a new item without a receipt" do
-      visit dashboard_path
+      visit root_path
 
       click_link "Add New Item"
 
@@ -64,9 +64,9 @@ RSpec.describe "Item Management", type: :system do
     end
 
     it "navigates to item details from dashboard by clicking item name" do
-      visit dashboard_path
+      visit root_path
 
-      click_link "Test Item"
+      click_link "Test Item", match: :first
 
       # Should navigate to full item page (not inside turbo frame)
       expect(page).to have_current_path(item_path(item))
@@ -76,11 +76,11 @@ RSpec.describe "Item Management", type: :system do
       expect(page).to have_content("Purchase Information")
       expect(page).to have_content("Warranty Information")
       expect(page).to have_link("Edit")
-      expect(page).to have_link("← Back to Dashboard")
+      expect(page).to have_link("Back to Dashboard")
     end
 
     it "navigates to item details from dashboard by clicking View button" do
-      visit dashboard_path
+      visit root_path
 
       # Find the View link in the actions column
       within("tr", text: "Test Item") do
@@ -132,7 +132,7 @@ RSpec.describe "Item Management", type: :system do
     it "allows user to delete an item" do
       visit item_path(item)
 
-      click_link "🗑️ Delete Item"
+      click_link "Delete Item"
 
       expect(page).to have_current_path(items_path)
       expect(page).to have_content("Item was successfully deleted")
@@ -146,26 +146,26 @@ RSpec.describe "Item Management", type: :system do
       create(:item, :active, household: household, name: "Item 2")
       create(:item, :archived, household: household, name: "Archived Item")
 
-      visit dashboard_path
+      visit root_path
 
-      expect(page).to have_content("Total Active Items: 2")
+      expect(page).to have_content("2 Active Items")
     end
 
     it "shows expiring soon alert" do
       create(:item, :expiring_soon, household: household, name: "Expiring Soon Item")
 
-      visit dashboard_path
+      visit root_path
 
-      expect(page).to have_content("Items Expiring Soon")
+      expect(page).to have_content("Warranties Expiring Soon")
       expect(page).to have_content("Expiring Soon Item")
     end
 
     it "does not show expiring soon alert when no items are expiring" do
       create(:item, :active, household: household, name: "Safe Item")
 
-      visit dashboard_path
+      visit root_path
 
-      expect(page).not_to have_content("Items Expiring Soon")
+      expect(page).not_to have_content("Warranties Expiring Soon")
     end
   end
 
@@ -174,7 +174,7 @@ RSpec.describe "Item Management", type: :system do
     let!(:other_item) { create(:item, household: other_household, name: "Other Household Item") }
 
     it "does not show items from other households" do
-      visit dashboard_path
+      visit root_path
 
       expect(page).not_to have_content("Other Household Item")
     end

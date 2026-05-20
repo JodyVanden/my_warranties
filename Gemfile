@@ -79,3 +79,5 @@ group :test do
 end
 
 gem "pundit-matchers", "~> 4.0", group: :test
+
+gem "tailwindcss-rails", "~> 4.4"

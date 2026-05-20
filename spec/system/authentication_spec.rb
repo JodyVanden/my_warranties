@@ -15,15 +15,15 @@ RSpec.describe "Authentication", type: :system do
 
       expect(page).to have_content("Sign In")
 
-      fill_in "Email address", with: "john@example.com"
+      fill_in "Email Address", with: "john@example.com"
       fill_in "Password", with: "password123"
 
-      click_button "Sign in"
+      click_button "Sign In"
 
-      expect(page).to have_current_path(dashboard_path)
-      expect(page).to have_content("My Warranties Dashboard")
-      expect(page).to have_content("Welcome, John Smith!")
-      expect(page).to have_content("Household: Smith Household")
+      expect(page).to have_current_path(root_path)
+      expect(page).to have_content("My Warranties")
+      expect(page).to have_content("Welcome, John Smith")
+      expect(page).to have_content("Smith Household")
     end
 
     it "shows error message for invalid credentials" do
@@ -31,10 +31,10 @@ RSpec.describe "Authentication", type: :system do
 
       visit new_session_path
 
-      fill_in "Email address", with: "john@example.com"
+      fill_in "Email Address", with: "john@example.com"
       fill_in "Password", with: "wrongpassword"
 
-      click_button "Sign in"
+      click_button "Sign In"
 
       expect(page).to have_current_path(new_session_path)
       expect(page).to have_content("Try another email address or password")
@@ -43,10 +43,10 @@ RSpec.describe "Authentication", type: :system do
     it "shows error message for non-existent email" do
       visit new_session_path
 
-      fill_in "Email address", with: "nonexistent@example.com"
+      fill_in "Email Address", with: "nonexistent@example.com"
       fill_in "Password", with: "password123"
 
-      click_button "Sign in"
+      click_button "Sign In"
 
       expect(page).to have_current_path(new_session_path)
       expect(page).to have_content("Try another email address or password")
@@ -58,11 +58,11 @@ RSpec.describe "Authentication", type: :system do
       user # Create the user
 
       visit new_session_path
-      fill_in "Email address", with: "john@example.com"
+      fill_in "Email Address", with: "john@example.com"
       fill_in "Password", with: "password123"
-      click_button "Sign in"
+      click_button "Sign In"
 
-      expect(page).to have_content("Welcome, John Smith!")
+      expect(page).to have_content("Welcome, John Smith")
 
       click_link "Sign out"
 
