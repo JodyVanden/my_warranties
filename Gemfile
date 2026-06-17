@@ -73,7 +73,7 @@ group :test do
   gem "selenium-webdriver"
   
   # Testing utilities
-  gem "shoulda-matchers", "~> 6.4"
+  gem "shoulda-matchers", "~> 8.0"
   gem "database_cleaner-active_record", "~> 2.2"
   gem "timecop", "~> 0.9.10"
 end
